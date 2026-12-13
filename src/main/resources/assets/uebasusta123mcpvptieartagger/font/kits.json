@@ -15,6 +15,7 @@
     {"type":"bitmap","file":"minecraft:item/bow.png","height":8,"ascent":7,"chars":["\uE00C"]},
     {"type":"bitmap","file":"minecraft:item/totem_of_undying.png","height":8,"ascent":7,"chars":["\uE00D"]},
     {"type":"bitmap","file":"minecraft:item/end_crystal.png","height":8,"ascent":7,"chars":["\uE00E"]},
-    {"type":"bitmap","file":"minecraft:item/emerald.png","height":8,"ascent":7,"chars":["\uE00F"]}
+    {"type":"bitmap","file":"minecraft:item/emerald.png","height":8,"ascent":7,"chars":["\uE00F"]},
+    {"type":"bitmap","file":"minecraft:item/golden_apple.png","height":8,"ascent":7,"chars":["\uE010"]}
   ]
 }

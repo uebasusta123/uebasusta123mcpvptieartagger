@@ -9,7 +9,8 @@ import java.util.TreeMap;
 import java.util.regex.Pattern;
 
 public record TierData(String name, int overallRank, double points, String region, Map<String, String> kitRanks) {
-	private static final Pattern VALID_TIER = Pattern.compile("[HML]T[1-5]");
+	// MCPvP lists ST6 below LT6; there is no ST1–ST5.
+	private static final Pattern VALID_TIER = Pattern.compile("[HML]T[1-6]|ST6");
 	private static final Comparator<TierSelection> BEST_TIER = Comparator
 		.comparingInt((TierSelection selection) -> tierWeight(selection.tier()))
 		.thenComparingInt(selection -> KitCatalog.priority(selection.kit()))
@@ -33,7 +34,6 @@ public record TierData(String name, int overallRank, double points, String regio
 		if ("highest".equals(selectedMode)) {
 			return kitRanks.entrySet().stream()
 				.map(entry -> new TierSelection(entry.getKey(), entry.getValue()))
-				.filter(selection -> isTier(selection.tier()))
 				.min(BEST_TIER);
 		}
 
@@ -41,17 +41,14 @@ public record TierData(String name, int overallRank, double points, String regio
 		return tier == null ? Optional.empty() : Optional.of(new TierSelection(selectedMode, tier));
 	}
 
-	private static boolean isTier(String tier) {
-		return tier != null && VALID_TIER.matcher(tier).matches();
-	}
-
 	private static int tierWeight(String tier) {
-		String normalized = tier.toUpperCase(Locale.ROOT);
-		int level = normalized.charAt(2) - '0';
-		int position = switch (normalized.charAt(0)) {
+		// The constructor has already normalized and validated every kit rank.
+		int level = tier.charAt(2) - '0';
+		int position = switch (tier.charAt(0)) {
 			case 'H' -> 0;
 			case 'M' -> 1;
-			default -> 2;
+			case 'L' -> 2;
+			default -> 3;
 		};
 		return level * 10 + position;
 	}

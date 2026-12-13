@@ -24,11 +24,12 @@ public final class TierLogicChecks {
 
 	public static void main(String[] args) throws Exception {
 		List<String> tiers = new ArrayList<>();
-		for (int level = 1; level <= 5; level++) {
+		for (int level = 1; level <= 6; level++) {
 			for (String position : List.of("H", "M", "L")) {
 				tiers.add(position + "T" + level);
 			}
 		}
+		tiers.add("ST6");
 		for (int i = 0; i < tiers.size(); i++) {
 			for (int j = 0; j < tiers.size(); j++) {
 				TierData data = data(Map.of("sword", tiers.get(i), "mace", tiers.get(j)));
@@ -45,7 +46,7 @@ public final class TierLogicChecks {
 		check(data(Map.of("sword", "HT2")).select(null).orElseThrow().tier().equals("HT2"), "null selects highest");
 		check(data(Map.of()).select("highest").isEmpty(), "unranked has no tag");
 		check(data(Map.of("sword", "HT2")).select("mace").isEmpty(), "missing selected kit");
-		check(data(Map.of("sword", "T1", "mace", "HT0", "pot", "LT6")).select("highest").isEmpty(), "invalid tiers ignored");
+		check(data(Map.of("sword", "T1", "mace", "HT0", "pot", "LT7", "bow", "ST5")).select("highest").isEmpty(), "invalid tiers ignored");
 		Map<String, String> mutable = new HashMap<>();
 		mutable.put("sword", "HT2");
 		mutable.put("mace", null);
@@ -64,6 +65,16 @@ public final class TierLogicChecks {
 		check(found.overallRank() == -1 && found.points() == 0, "nullable metadata");
 		check(TierService.parseExactPlayer(json, "Test") == null, "no partial matches");
 		check(TierService.parseExactPlayer("{\"players\":[]}", "TestPlayer") == null, "no result");
+		TierData sixth = TierService.parseExactPlayer("""
+			{"players":[{"name":"WorldOnly","kitRanks":{"uhc":"ST6"}}]}
+			""", "WorldOnly");
+		check(TierSettings.MODES.contains("uhc") && sixth.select("uhc").orElseThrow().tier().equals("ST6"),
+			"UHC can be selected when ST6 is the only result");
+		var extra = NameTagPresentation.plan(null, sixth, TierSettings.get(), true);
+		check(extra.standalone() != null && extra.standalone().getString().equals(" [\uE010 MCPVP ST6]"),
+			"UHC-only result displays its own icon on a world-only player");
+		check(TierTagFormatter.appendTag(Component.literal("WorldOnly"), sixth, TierSettings.get())
+			.getString().equals("WorldOnly [\uE010 MCPVP ST6]"), "UHC-only result is also visible in TAB");
 		try {
 			TierService.parseExactPlayer("{}", "TestPlayer");
 			throw new AssertionError("invalid API schema accepted");
@@ -96,9 +107,10 @@ public final class TierLogicChecks {
 		check(metadata.get("id").getAsString().equals("uebasusta123mcpvptieartagger"), "mod identity");
 		check(metadata.get("name").getAsString().equals(metadata.get("id").getAsString()), "display name");
 		check(metadata.get("environment").getAsString().equals("client"), "client-only");
-		check(metadata.getAsJsonObject("depends").get("minecraft").getAsString().equals("~26.3"), "Minecraft 26.3 requirement");
-		check(metadata.getAsJsonObject("depends").get("fabricloader").getAsString().equals(">=0.19.5"), "loader baseline");
-		check(metadata.getAsJsonObject("depends").get("fabric-api").getAsString().equals(">=0.165.2+26.3"), "API baseline");
+		JsonObject depends = metadata.getAsJsonObject("depends");
+		check(depends.get("minecraft").getAsString().equals("~" + properties.getProperty("minecraft_version")), "Minecraft requirement matches build");
+		check(depends.get("fabricloader").getAsString().equals(">=" + properties.getProperty("loader_version")), "loader baseline matches build");
+		check(depends.get("fabric-api").getAsString().equals(">=" + properties.getProperty("fabric_api_version")), "API baseline matches build");
 		var image = ImageIO.read(resources.resolve(metadata.get("icon").getAsString()).toFile());
 		check(image != null && image.getWidth() == 128 && image.getHeight() == 128, "Mod Menu logo 128x128 PNG");
 		JsonObject fonts = JsonParser.parseString(Files.readString(resources.resolve("assets/uebasusta123mcpvptieartagger/font/kits.json"))).getAsJsonObject();
@@ -309,7 +321,7 @@ public final class TierLogicChecks {
 			var model = ClassFile.of().parse(stream.readAllBytes());
 			check(model.methods().stream().anyMatch(method -> method.methodName().equalsString("extractNameTags")
 				&& method.methodType().equalsString("(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/client/renderer/entity/state/EntityRenderState;FDD)V")),
-				"exact 26.3 nametag mixin target exists");
+				"exact nametag mixin target exists");
 			check(model.methods().stream().anyMatch(method -> method.methodName().equalsString("submitNameDisplay")
 				&& method.methodType().equalsString("(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;I)V")),
 				"exact standalone tag submission mixin target exists");

@@ -21,7 +21,8 @@ public final class KitCatalog {
 		new Kit("cart", "CART", "\uE00B", "minecraft:item/tnt_minecart.png"),
 		new Kit("bow", "BOW", "\uE00C", "minecraft:item/bow.png"),
 		new Kit("smp", "SMP", "\uE00D", "minecraft:item/totem_of_undying.png"),
-		new Kit("crystal", "CRYSTAL", "\uE00E", "minecraft:item/end_crystal.png")
+		new Kit("crystal", "CRYSTAL", "\uE00E", "minecraft:item/end_crystal.png"),
+		new Kit("uhc", "UHC", "\uE010", "minecraft:item/golden_apple.png")
 	);
 	private static final Kit UNKNOWN = new Kit("unknown", "?", "\uE00F", "minecraft:item/emerald.png");
 

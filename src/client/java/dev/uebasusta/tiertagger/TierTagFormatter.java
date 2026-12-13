@@ -86,6 +86,7 @@ public final class TierTagFormatter {
 			case '3' -> ChatFormatting.GOLD;
 			case '4' -> ChatFormatting.GRAY;
 			case '5' -> ChatFormatting.DARK_GREEN;
+			case '6' -> ChatFormatting.GRAY;
 			default -> ChatFormatting.WHITE;
 		};
 	}

@@ -3,7 +3,12 @@
 	"id": "uebasusta123mcpvptieartagger",
 	"version": "${version}",
 	"name": "uebasusta123mcpvptieartagger",
-	"description": "Oyuncunun en iyi MCPVP tierini oyun modu simgesiyle TAB listesinde ve kafa üstünde gösterir. Client-side; resmî MCPvP modu değildir.",
+	"description": "Oyuncuların en iyi MCPvP tierini kit simgesiyle birlikte TAB listesinde ve isimlerinin yanında gösterir. /utier ile kit seçebilir veya bir oyuncunun tüm tierlerini görebilirsin. Yalnızca istemcide çalışır.",
+	"contact": {
+		"homepage": "https://github.com/uebasusta123/uebasusta123mcpvptieartagger",
+		"issues": "https://github.com/uebasusta123/uebasusta123mcpvptieartagger/issues",
+		"sources": "https://github.com/uebasusta123/uebasusta123mcpvptieartagger"
+	},
 	"icon": "assets/uebasusta123mcpvptieartagger/icon.png",
 	"authors": [
 		"uebasusta123"
@@ -25,9 +30,9 @@
 		"universal_tier_tagger": "*"
 	},
 	"depends": {
-		"fabricloader": ">=0.19.5",
-		"minecraft": "~26.3",
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
 		"java": ">=25",
-		"fabric-api": ">=0.165.2+26.3"
+		"fabric-api": ">=0.169.3+26.4"
 	}
 }
