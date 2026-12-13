@@ -1,160 +1,72 @@
-# uebasusta123mcpvptieartagger
+# MCPvP Tier Tagger
 
-Minecraft Java **26.3** için açık kaynak, yalnızca istemcide çalışan Fabric modu.
-TAB listesinde ve oyuncunun kafa üstünde şu biçimde tier etiketi ekler:
+Minecraft Java **26.4** için Fabric modu. Bir oyuncunun en iyi MCPvP tierini ve o tieri aldığı kitin simgesini **TAB listesinde ve kafa üstünde** gösterir. Yalnızca senin oyununa kurulur.
 
-`OyuncuAdı [oyun modu simgesi MCPVP HT2]`
+Örneğin bir oyuncunun Sword tieri HT3, Mace tieri LT2 ise isminin yanında topuz simgesi ve **MCPVP LT2** görürsün. Belirli bir kiti takip etmek istersen `/utier mode sword` yazabilirsin.
 
-## 1.2.0 yenilikleri
+**[Minecraft 26.4 için v1.3.0 JAR’ını indir](https://github.com/uebasusta123/uebasusta123mcpvptieartagger/releases/download/v1.3.0/uebasusta123mcpvptieartagger-1.3.0.jar)** · [Sürüm notları](https://github.com/uebasusta123/uebasusta123mcpvptieartagger/releases/tag/v1.3.0) · [Sorun bildir](https://github.com/uebasusta123/uebasusta123mcpvptieartagger/issues)
 
-- Minecraft **26.3** için güncellendi.
-- Hedef gereksinimler: Java 25, Fabric Loader **0.19.5+** ve Minecraft 26.3 için
-  Fabric API **0.165.2+26.3 veya üstü**.
-- TAB ve kafa üstü tier etiketleri, komutlar ve önceki ayar dosyası korunur.
-- Kurulum dosyası: `uebasusta123mcpvptieartagger-1.2.0.jar`.
+## Kurulum ve güncelleme
 
-Derleme ve doğrulamanın güncel durumu [BUILD_NOTES.md](BUILD_NOTES.md) içindedir.
-Minecraft 26.3'te oyun içi görünüm ve DonutSMP testi henüz yapılmadı.
+1. Minecraft Java **26.4** için [Fabric Loader](https://fabricmc.net/use/installer/) **0.20.1** veya üstünü kur. Oyun profilinde **Java 25** kullan.
+2. [Fabric API 0.169.3+26.4](https://modrinth.com/mod/fabric-api/version/QTMtwM7B) veya 26.4 ile uyumlu daha yeni bir sürümünü indir.
+3. Oyunu kapat. Kullandığın profilin `mods` klasöründen eski Tier Tagger JAR’ını çıkar. Fabric API ve `uebasusta123mcpvptieartagger-1.3.0.jar` dosyalarını bu klasöre koy. Varsayılan Windows yolu: `%appdata%\.minecraft\mods`.
+4. Fabric 26.4 profilini başlat. Bir dünyaya girip `/utier debug` yaz. İlk satırda **Tier Tagger 1.3.0** görünmeli.
 
-## Önceki sürüm: 1.1.2 yenilikleri
+Aynı profilde güncelliyorsan ayarlarını silmene gerek yok. Mod Menu isteğe bağlıdır. Sunucuya eklenti kurman gerekmez.
 
-1.1.1 yalnızca mevcut Minecraft isim etiketine tier ekliyordu. Sunucu normal etiketi
-boşaltıp/gizleyerek kendi hologramını çizdiğinde veri alınsa bile kafa üstünde tier görünmüyordu.
+| Minecraft Java | Mod | Fabric Loader | Fabric API |
+| --- | --- | --- | --- |
+| 26.4 | [1.3.0](https://github.com/uebasusta123/uebasusta123mcpvptieartagger/releases/tag/v1.3.0) | 0.20.1+ | 0.169.3+26.4 |
+| 26.3 | [1.2.0](https://github.com/uebasusta123/uebasusta123mcpvptieartagger/releases/tag/v1.2.0) | 0.19.5+ | 0.165.2+26.3 |
+| 26.2 | [1.1.2](https://github.com/uebasusta123/uebasusta123mcpvptieartagger/releases/tag/v1.1.2) | 0.19.3+ | 0.153.0+26.2 |
 
-- Normal isim etiketi yoksa, görünür oyuncunun üzerinde **ayrı bir tier satırı** çizilir.
-  Sunucunun hologramı ve oyuncu adı değiştirilmez; normal isim etiketi varsa tier yine sonuna eklenir.
-- Yeni satır yalnızca yakındaki (64 bloktan yakın), görüş hattındaki, görünür, yaşayan
-  oyunculara eklenir. Eğilmiş oyuncu, spectator, kendi oyuncun ve F1 ile gizlenmiş HUD hariçtir.
-  Bu satırda duvar arkasından çizim kapalıdır.
-- `/utier fallback` bu ek desteği açar/kapatır; varsayılan açık, eski ayarlarda otomatik etkinleşir.
-- `/utier debug` sürümü, ayarları ve en yakın görünür oyuncuların sorgu durumunu yerel sohbette gösterir.
-  `/utier debug <oyuncu>` ayrıca dünya/TAB varlığını, isim görünürlüğünü ve yeni API sorgusunu gösterir.
-- HTTP/bağlantı hatası artık yanlış biçimde “kayıt yok” mesajı olarak gösterilmez.
-- 1.1.1'deki TAB'dan bağımsız, yüklü oyuncu profillerini saniyede yaklaşık bir kez sorgulama korunur.
+## 1.3.0’da ne değişti?
 
-### DonutSMP testi
-
-Bu sürüm, özel isim etiketleri kullanıldığında vanilla etikete bağımlılığı kaldırır.
-**DonutSMP'de canlı oyun testi yapılmadı; kullanıcı 1.1.1'in yeterli olmadığını bildirdi.**
-MCPvP kaydı gerçek profil adıyla bulunmalı, oyuncu istemci dünyasında yüklü olmalıdır.
-Nick/disguise arkasındaki kimlik veya sunucunun göndermediği oyuncular tahmin edilmez.
-Özel hologramın yüksekliği farklı sunucularda değişebilir; ek tier satırının konumu oyun içinde
-kontrol edilmelidir. Başka bir mod etiket çizimini tamamen iptal ediyorsa ek inceleme gerekebilir.
-
-Güncellemeden sonra `/utier debug` sürüm satırında `1.1.2` göründüğünü kontrol et.
-Sorun devam ederse `/utier debug <tierini_bildiğin_oyuncu>` çıktısını ve o oyuncunun
-kafa üstünü gösteren bir ekran görüntüsünü paylaş.
-
-## 1.1.0'dan korunan özellikler
-
-- Mod Menu adı, mod kimliği, dosya adı ve yardım mesajları: `uebasusta123mcpvptieartagger`.
-- Mod Menu listesi ve detayları için kullanıcının sağladığı kırmızı-siyah MCPVP / uebasusta123 logosu.
-- En iyi tier otomatik seçilir; seçilen kitin Minecraft eşya simgesi gösterilir.
-- Etiket sırası: **kit simgesi → MCPVP → tier**. MC beyaz, PVP kırmızı; tier kendi renginde.
-- Sunucunun oyuncu adı, takımı ve önekleri korunur; etiket sadece sonuna eklenir.
-- Eşit tierlerde etiketin değişip durmaması için sabit kit önceliği kullanılır.
-- Eski ayarlar otomatik aktarılır; ilk aktarımda `highest` ve simgeler açılır.
-- Geçici API hataları 30 dakika boyunca “kayıt yok” diye saklanmaz.
-
-## Kurulum / güncelleme
-
-1. Minecraft 26.3, Java 25 ve Fabric Loader **0.19.5 veya üstü** kullan.
-2. Minecraft 26.3 ile uyumlu Fabric API **0.165.2+26.3 veya üstünü** kur.
-3. Önceki Tier Tagger JAR'ını `mods` klasöründen çıkar. Eski ve yeni sürümü birlikte kurma.
-4. [Releases](https://github.com/uebasusta123/uebasusta123mcpvptieartagger/releases)
-   bölümünden veya dağıtılan çıktılardan `uebasusta123mcpvptieartagger-1.2.0.jar`
-   dosyasını `mods` klasörüne koy.
-5. Mod listesini/logoyu görmek için Minecraft sürümünle uyumlu Mod Menu kurulu olmalı.
-   Mod Menu, tier etiketlerinin çalışması için zorunlu değildir.
-
-Oyuna girdikten sonra `/utier debug` sürüm satırında `1.2.0` göründüğünü kontrol et.
-
-Sunucu eklentisi, sunucu resource pack'i veya başka oyuncuların bu modu kurması gerekmez.
-Etiketleri yalnızca modu kullanan kişi görür. Mod veya resource pack çakışmaları olabilir;
-oyun içindeki görünüm ilgili mod kombinasyonunda ayrıca kontrol edilmelidir.
-
-## En iyi tier nasıl seçilir?
-
-Önce seviye karşılaştırılır: T1, T2'den; T2, T3'ten iyidir.
-Aynı seviyede **H > M > L** kullanılır; API'de MT değeri varsa bu da hesaba katılır.
-Örnek: `HT1 > MT1 > LT1 > HT2 > MT2 > LT2 > … > LT5`.
-Sword HT3, Mace LT2 olan oyuncuda **mace simgesi + MCPVP LT2** görünür.
-
-Eşit tierlerde sabit öncelik: sword, shield, pot, early-game, end-game, mace,
-late-game, spear, diamond-smp, netherite-pot, creeper, cart, bow, smp, crystal.
-Yeni/bilinmeyen kitler aynı tierde bilinenlerden sonra alfabetik sıralanır;
-bunlar için genel bir simge kullanılır. Kayıt bulunmayan oyunculara tier uydurulmaz.
-
-Veriler MCPvP'nin herkese açık arama uç noktasındaki isim eşleşmesinden gelir.
-Başka tier siteleri, sunucu içi rütbeler veya nick/disguise adları doğrulanmaz.
-Normal sonuçlar 30 dakika önbellekte tutulur; HTTPS isteği render iş parçacığını bekletmez.
+- Minecraft Java **26.4** desteği geldi.
+- Yalnızca **HT6, MT6, LT6 veya ST6** kaydı bulunan oyuncularda eksik kalan etiketler düzeltildi. Bu dereceler artık hem otomatik seçimde hem de oyuncu kartında gösteriliyor.
+- **UHC** kiti altın elma simgesiyle eklendi. `/utier mode uhc` ile seçebilirsin.
+- TAB’da listelenmeyen fakat dünyanda yüklü oyuncular için sorgulama ve özel isim etiketleri için ayrı tier satırı korunuyor.
 
 ## Komutlar
 
-Kısa komut `/utier` korunur; tam adla `/uebasusta123mcpvptieartagger` da kullanılabilir.
+| Komut | Ne yapar? |
+| --- | --- |
+| `/utier <oyuncu>` | Oyuncunun tüm kitlerini ve en iyi tierini yerel sohbette gösterir. |
+| `/utier mode highest` | Otomatik olarak en iyi tieri gösterir (varsayılan). |
+| `/utier mode <kit>` | Sadece seçilen kiti gösterir. O kitte kaydı olmayan oyuncuya etiket eklemez. |
+| `/utier tab` | TAB etiketlerini açar veya kapatır. |
+| `/utier nametag` | Kafa üstü etiketlerini açar veya kapatır. |
+| `/utier fallback` | Normal isim etiketi boş veya gizliyken ayrı tier satırını açar veya kapatır. |
+| `/utier icons` | Kit simgesi ile yazılı kit adı arasında geçiş yapar. |
+| `/utier refresh` | Önbelleği temizler. |
+| `/utier debug` | Sürümü, ayarları ve yakındaki oyuncuların sorgu durumunu gösterir. |
+| `/utier debug <oyuncu>` | Oyuncunun dünya ve TAB durumunu gösterir, MCPvP sorgusunu yeniler. |
 
-- `/utier <oyuncu>`: Bütün kit tierlerini ve en iyisini yerel sohbette gösterir.
-- `/utier mode highest`: Otomatik en iyi tier (varsayılan).
-- `/utier mode <kit>`: İstersen belirli bir kit seç.
-- `/utier tab`: TAB etiketini aç/kapat.
-- `/utier nametag`: Kafa üstü etiketini aç/kapat.
-- `/utier fallback`: Normal etiketi olmayan oyuncular için ayrı tier satırını aç/kapat.
-- `/utier debug [oyuncu]`: Yerel teşhis; oyuncu verilirse MCPvP sorgusunu da yeniler.
-- `/utier icons`: Simgeleri aç/kapat; kapalıyken kit adı yazılır.
-- `/utier refresh`: Önbelleği temizle.
+Tam komut adı `/uebasusta123mcpvptieartagger`. Ayarlar, oyun profilinin `config/uebasusta123mcpvptieartagger.json` dosyasına kaydedilir. Eski `universal-tier-tagger.json` dosyası ilk geçişte okunur ve silinmez.
 
-Ayar dosyası: `.minecraft/config/uebasusta123mcpvptieartagger.json`.
-Eski `universal-tier-tagger.json` ilk açılışta okunur; eski dosya silinmez.
+## Tier seçimi ve kitler
 
-## Görseller ve kaynaklar
+Varsayılan modda [MCPvP](https://www.mcpvp.com/tiers) verisindeki **en iyi kit tieri** seçilir. T1 en yüksek seviyedir. Aynı seviyede HT, MT’den; MT, LT’den üstündür. T6’nın sırası **HT6 > MT6 > LT6 > ST6** şeklindedir. Kayıt yoksa etiket eklenmez.
 
-Logo: `src/main/resources/assets/uebasusta123mcpvptieartagger/icon.png` (128×128 PNG).
-Oyun modu simgeleri özel `kits` fontuyla çizilir. Font tanımları Minecraft'ın kurulu
-eşya dokularına referans verir; Minecraft görsel dosyaları bu projeye kopyalanmaz.
-Ayrı sunucu resource pack'i gerekmez; kullandığın istemci resource pack'i bu eşya dokularını değiştirebilir.
+Eşitlikte öncelik sırası: `sword`, `shield`, `pot`, `early-game`, `end-game`, `mace`, `late-game`, `spear`, `diamond-smp`, `netherite-pot`, `creeper`, `cart`, `bow`, `smp`, `crystal`, `uhc`. Yeni kitler eşitlikte bunlardan sonra alfabetik sıralanır ve genel bir simgeyle gösterilir.
 
-## Gizlilik ve sunucu kuralları
+## Etiket görünmüyorsa
 
-Modun tier sorgusu oyuncu adını `https://www.mcpvp.com/tiers/search` adresine gönderir;
-bu hizmet normal HTTPS bağlantısındaki IP bilgisini de görebilir.
-Minecraft hesabının parolası/token'ı okunmaz veya gönderilmez. Minecraft sunucusuna
-tier sorgusu için ek komut, özel paket veya hareket gönderilmez.
-Yerel mod olması her sunucunun izin verdiği anlamına gelmez; sıfır ban riski garanti edilemez.
-Sunucunun izin verilen mod kurallarını kontrol et.
+- Önce `/utier mode highest` ve `/utier debug <oyuncu>` komutlarını dene. Sorgu gerçek profil adıyla eşleşir. Bağlantı hatası ile kaydı bulunmayan oyuncu için farklı mesajlar gösterilir.
+- Özel isim etiketi kullanan sunucularda `nametag=true` ve `fallback=true` olmalı. Bu ayrı satır, 64 bloktan yakındaki ve görüş hattındaki diğer oyuncularda görünür. Görünmez, eğilmiş veya izleyici modundaki oyuncularda ve F1 ile arayüz kapalıyken çizilmez.
+- Kit simgesi görünmüyorsa `/utier icons` ile kit adını yazıya çevir. Simge dokuları kullandığın kaynak paketine göre değişebilir.
 
-## Kaynaktan derleme ve test
+## Veri kullanımı
 
-JDK 25 ile Linux/macOS:
+Oyuncular dünyadaki profil adlarıyla sorgulanır. TAB’ı açmana gerek yoktur. Mod, tier sorgusu için oyuncu adını [MCPvP arama hizmetine](https://www.mcpvp.com/tiers) HTTPS üzerinden iletir. Hizmet bağlantı IP adresini görebilir. Minecraft sunucusuna tier sorgusu için ek paket veya komut gönderilmez. Sonuçlar 30 dakika önbellekte tutulur; istersen `/utier refresh` ile temizleyebilirsin.
 
-```bash
-./gradlew build
-```
+## Geliştirme
 
-Windows:
+JDK 25 ile Linux/macOS’ta `./gradlew build`, Windows’ta `gradlew.bat build` çalıştır. Derleme, `verifyTierLogic` kontrollerini de çalıştırır. Kurulabilir JAR `build/libs/` içindedir; `-sources.jar` kaynak kodu içerir. [Derleme ve test notları](BUILD_NOTES.md) · [GitHub Actions](https://github.com/uebasusta123/uebasusta123mcpvptieartagger/actions)
 
-```bat
-gradlew.bat build
-```
-
-Çıktı `build/libs/` içindedir. Kaynak JAR'ını (`-sources.jar`) oyuna kurma.
-`build`, ayrıca `verifyTierLogic` doğrulamalarını çalıştırır:
-bütün tier çiftleri, eşitlik, eksik/bozuk kayıtlar, tam isim eşleşmesi,
-etiket sırası, simge-font eşleşmeleri, logo, sürüm gereksinimleri, TAB dışı oyuncu
-taraması, özel etiket planı, görünürlük koşulları, duvar arkası çizimini kapatan gönderim,
-HTTP hata ayrımı ve gerçek Minecraft sınıflarındaki mixin hedefleri.
-Bu kontroller bir oyun istemcisi açmaz; oyun içi uçtan uca testin yerine geçmez.
-
-### GitHub sürüm yayımlama
-
-`build` iş akışı push/PR üzerinde derleme ve test yapar. `release` iş akışı
-`release/<sürüm>` dalına push veya Actions ekranından elle çalıştırma ile derler,
-testler geçerse yeni GitHub Release'e JAR ve SHA-256 dosyasını ekler.
-Sürüm `gradle.properties` ve `docs/releases/<sürüm>.md` ile eşleşmelidir.
-Var olan sürümler veya dosyaları üzerine yazılmaz; yayımlama için GitHub'ın geçici
-iş akışı token'ı kullanılır, kişisel token gerekmez.
+Yeni yayın için `gradle.properties` sürümü ile `docs/releases/<sürüm>.md` eşleşmelidir. `release/<sürüm>` dalına gönderim yapıldığında GitHub Actions derleme ve kontroller başarıyla biterse JAR ve SHA-256 dosyasını yayımlar.
 
 ## Lisans
 
-Proje kodu MIT lisanslıdır; [LICENSE](LICENSE) dosyasını koruyarak GitHub'da paylaşılabilir.
-Bağımlılıklar kendi lisanslarına tabidir. Logo kaynak görseli kullanıcı tarafından sağlanmıştır.
-Bu proje MCPvP, Mojang veya Microsoft'un resmî/onaylanmış bir ürünü değildir.
+Modun kaynak kodu [MIT](LICENSE) lisanslıdır. Logo proje sahibine aittir. Kit simgeleri, Minecraft’ın kurulu dokularını kullanır. Bu proje MCPvP, Mojang veya Microsoft’un resmî bir ürünü değildir.
